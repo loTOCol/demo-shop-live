@@ -73,4 +73,7 @@ public class OrderService {
         if (order.amount <= 0 || order.coupon < 0) throw new IllegalArgumentException();
         if (!"PAID".equals(order.status)) throw new IllegalStateException();
     }
+    public int countPendingOrders(long memberId) {
+        return orderMapper.selectOrdersByMember(memberId).size();
+    }
 }
