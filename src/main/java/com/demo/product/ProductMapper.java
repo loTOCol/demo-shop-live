@@ -9,5 +9,4 @@ public interface ProductMapper {
     ProductResponse selectProduct(long id);
     List<ProductResponse> selectProductsByIds(List<Long> ids);
     int updateStocks(List<Long> ids);
-    int selectSoldOutCount();
 }
