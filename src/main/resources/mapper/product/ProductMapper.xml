@@ -7,4 +7,12 @@
   <select id="selectProduct" resultType="com.demo.product.ProductResponse">
     SELECT * FROM product WHERE id = #{id}
   </select>
+  <select id="selectProductsByIds" resultType="com.demo.product.ProductResponse">
+    SELECT * FROM product WHERE id IN
+    <foreach collection="list" item="id" open="(" separator="," close=")">#{id}</foreach>
+  </select>
+  <update id="updateStocks">
+    UPDATE product SET stock = stock + 1 WHERE id IN
+    <foreach collection="list" item="id" open="(" separator="," close=")">#{id}</foreach>
+  </update>
 </mapper>

@@ -7,4 +7,6 @@ import org.apache.ibatis.annotations.Mapper;
 public interface ProductMapper {
     List<ProductResponse> selectAllProducts();
     ProductResponse selectProduct(long id);
+    List<ProductResponse> selectProductsByIds(List<Long> ids);
+    int updateStocks(List<Long> ids);
 }
