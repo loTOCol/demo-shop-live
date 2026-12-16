@@ -28,13 +28,17 @@ public class OrderService {
     public OrderResponse findOrder(long id) { return orderMapper.selectOrder(id); }
 
     public List<OrderResponse> findOrders(OrderSearchRequest request) {
-        if (request.memberId() < 1) throw new IllegalArgumentException();
+        validateMember(request.memberId());
         if (request.sort() == null) return orderMapper.selectOrdersByMember(request.memberId());
         if (!List.of("amount", "id").contains(request.sort())) throw new IllegalArgumentException();
         if (!List.of("asc", "desc").contains(request.direction())) throw new IllegalArgumentException();
         var result = new java.util.ArrayList<>(orderMapper.selectOrders(request.memberId(), request.sort()));
         if ("desc".equals(request.direction())) java.util.Collections.reverse(result);
         return result;
+    }
+
+    private void validateMember(long id) {
+        if (id < 1) throw new IllegalArgumentException();
     }
 
     public int calculateRefund(OrderResponse order) {
