@@ -3,7 +3,7 @@
 <mapper namespace="com.demo.order.OrderMapper">
   <resultMap id="orderResultMap" type="com.demo.order.OrderResponse">
     <id property="id" column="id"/>
-    <result property="phone" column="phone"/>
+    <result property="phoneNumber" column="phone"/>
     <result property="memberId" column="member_id"/>
   </resultMap>
   <select id="selectOrder" resultMap="orderResultMap">
