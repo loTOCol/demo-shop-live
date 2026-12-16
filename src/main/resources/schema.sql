@@ -1,1 +1,2 @@
 CREATE TABLE member (id BIGINT PRIMARY KEY, nickname VARCHAR(60) NOT NULL);
+CREATE TABLE product (id BIGINT PRIMARY KEY, name VARCHAR(80), stock INT, price INT);
