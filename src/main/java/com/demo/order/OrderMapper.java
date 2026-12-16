@@ -9,4 +9,6 @@ public interface OrderMapper {
     List<OrderResponse> selectOrdersByMember(long memberId);
     int insertOrder(OrderRequest request);
     int insertOrderItems(OrderRequest request);
+    int updateStatus(long id);
+    List<OrderResponse> selectOrders(long memberId, String sort);
 }
