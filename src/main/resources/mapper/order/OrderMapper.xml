@@ -19,4 +19,8 @@
     INSERT INTO order_item(order_id, product_id) VALUES
     <foreach collection="ids" item="item" separator=",">(#{id}, #{item})</foreach>
   </insert>
+  <update id="updateStatus">UPDATE orders SET status = 'CANCELED' WHERE id = #{id}</update>
+  <select id="selectOrders" resultMap="orderResultMap">
+    SELECT * FROM orders WHERE member_id = #{memberId} AND status = 'PAID' ORDER BY ${sort}
+  </select>
 </mapper>
