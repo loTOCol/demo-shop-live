@@ -1,0 +1,11 @@
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/demo_shop_fixture
+    username: demo
+    password: ${DB_PASSWORD}
+mybatis:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true

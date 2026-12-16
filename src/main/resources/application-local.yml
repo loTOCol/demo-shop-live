@@ -1,0 +1,3 @@
+spring.datasource.password: ${DB_PASSWORD}
+# 합성 데이터. 서명에 사용하지 않는 가짜 값.
+jwt.secret: demo-shop-local-secret-NOT-REAL-0001
