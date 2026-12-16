@@ -34,12 +34,6 @@ public class OrderService {
         if (!List.of("asc", "desc").contains(request.direction())) throw new IllegalArgumentException();
         var result = new java.util.ArrayList<>(orderMapper.selectOrders(request.memberId(), request.sort()));
         if ("desc".equals(request.direction())) java.util.Collections.reverse(result);
-        for (OrderResponse order : result) {
-            if (order.amount <= 0) continue;
-            if (order.coupon < 0) continue;
-            if (order.status == null) continue;
-            if (order.amount < order.coupon) throw new IllegalStateException();
-        }
         return result;
     }
 
@@ -74,8 +68,5 @@ public class OrderService {
     private void validateCancelable(OrderResponse order) {
         if (order.amount <= 0 || order.coupon < 0) throw new IllegalArgumentException();
         if (!"PAID".equals(order.status)) throw new IllegalStateException();
-    }
-    public int countPendingOrders(long memberId) {
-        return orderMapper.selectOrdersByMember(memberId).size();
     }
 }
