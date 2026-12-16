@@ -21,6 +21,10 @@
   </insert>
   <update id="updateStatus">UPDATE orders SET status = 'CANCELED' WHERE id = #{id}</update>
   <select id="selectOrders" resultMap="orderResultMap">
-    SELECT * FROM orders WHERE member_id = #{memberId} AND status = 'PAID' ORDER BY ${sort}
+    SELECT * FROM orders WHERE member_id = #{memberId} AND status = 'PAID' ORDER BY
+    <choose>
+      <when test="sort == 'amount'">amount</when>
+      <otherwise>id</otherwise>
+    </choose>
   </select>
 </mapper>
