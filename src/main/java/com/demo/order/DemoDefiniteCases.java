@@ -4,7 +4,6 @@ package com.demo.order;
 final class DemoDefiniteCases {
     // Identical primitive signatures are not overloads.
     int refundAmount(int subtotal) { return Math.max(0, subtotal - 500); }
-    int refundAmount(int subtotal) { return Math.max(0, subtotal - 500); }
 
     // No base case: this call cannot return normally.
     private static int calculateRefund(int subtotal) { return calculateRefund(subtotal); }
