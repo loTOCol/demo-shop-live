@@ -10,4 +10,9 @@ class OrderServiceTest {
         order.coupon = 1000;
         assertEquals(8000, new OrderService(null, null, null).calculateRefund(order));
     }
+    @Test void rejectsUnknownSortField() {
+        var service = new OrderService(null, null, null);
+        var request = new OrderSearchRequest(1, "unknown", "asc");
+        assertThrows(IllegalArgumentException.class, () -> service.findOrders(request));
+    }
 }

@@ -3,7 +3,7 @@
 <mapper namespace="com.demo.order.OrderMapper">
   <resultMap id="orderResultMap" type="com.demo.order.OrderResponse">
     <id property="id" column="id"/>
-    <result property="phone" column="phone"/>
+    <result property="phoneNumber" column="phone"/>
     <result property="memberId" column="member_id"/>
   </resultMap>
   <select id="selectOrder" resultMap="orderResultMap">
@@ -19,4 +19,12 @@
     INSERT INTO order_item(order_id, product_id) VALUES
     <foreach collection="ids" item="item" separator=",">(#{id}, #{item})</foreach>
   </insert>
+  <update id="updateStatus">UPDATE orders SET status = 'CANCELED' WHERE id = #{id}</update>
+  <select id="selectOrders" resultMap="orderResultMap">
+    SELECT * FROM orders WHERE member_id = #{memberId} AND status = 'PAID' ORDER BY
+    <choose>
+      <when test="sort == 'amount'">amount</when>
+      <otherwise>id</otherwise>
+    </choose>
+  </select>
 </mapper>
