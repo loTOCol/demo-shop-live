@@ -25,33 +25,15 @@ final class DemoRegressionCases {
         }
     }
 
-    // Independent synthetic batch workloads; never called by a controller.
-    void importCustomerRows(Chunk<DemoImportMapper.CustomerRow> chunk) {
-        for (DemoImportMapper.CustomerRow row : chunk.getItems()) {
-            if (row.nickname() != null) imports.insertCustomer(row);
-        }
+    // Synthetic upload specimen only; no production endpoint invokes this class.
+    byte[] readEntireUpload(java.nio.file.Path path) throws java.io.IOException {
+        return java.nio.file.Files.readAllBytes(path);
     }
 
-    void importProductRows(Chunk<DemoImportMapper.ProductRow> chunk) {
-        List<DemoImportMapper.ProductRow> rows = chunk.getItems();
-        for (DemoImportMapper.ProductRow row : rows) {
-            if (row.stock() >= 0) imports.insertProduct(row);
-        }
+    // Synthetic unbounded audit-history fixture; never writes real data.
+    void recordPaymentAudit(DemoImportMapper.AuditRow row) {
+        imports.insertAudit(row);
     }
-
-    void importOrderItemRows(Chunk<DemoImportMapper.ItemRow> chunk) {
-        for (DemoImportMapper.ItemRow row : chunk.getItems()) {
-            imports.insertOrderItem(row);
-        }
-    }
-
-    void importPaymentAuditRows(Chunk<DemoImportMapper.AuditRow> chunk) {
-        List<DemoImportMapper.AuditRow> rows = chunk.getItems();
-        for (DemoImportMapper.AuditRow row : rows) {
-            if (row.amount() > 0) imports.insertAudit(row);
-        }
-    }
-
     private Integer verifyAmount(OrderRequest row) {
         return row.amount() > 0 ? row.amount() : null;
     }
