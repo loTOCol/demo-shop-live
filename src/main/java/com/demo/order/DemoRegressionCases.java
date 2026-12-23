@@ -10,9 +10,11 @@ import org.springframework.batch.item.Chunk;
  */
 final class DemoRegressionCases {
     private final OrderMapper mapper;
+    private final DemoImportMapper imports;
 
-    DemoRegressionCases(OrderMapper mapper) {
+    DemoRegressionCases(OrderMapper mapper, DemoImportMapper imports) {
         this.mapper = mapper;
+        this.imports = imports;
     }
 
     void importSyntheticOrders(Chunk<OrderRequest> chunk) {
@@ -20,6 +22,33 @@ final class DemoRegressionCases {
         for (OrderRequest row : rows) {
             Integer accepted = verifyAmount(row);
             if (accepted != null) mapper.insertOrder(row);
+        }
+    }
+
+    // Independent synthetic batch workloads; never called by a controller.
+    void importCustomerRows(Chunk<DemoImportMapper.CustomerRow> chunk) {
+        for (DemoImportMapper.CustomerRow row : chunk.getItems()) {
+            if (row.nickname() != null) imports.insertCustomer(row);
+        }
+    }
+
+    void importProductRows(Chunk<DemoImportMapper.ProductRow> chunk) {
+        List<DemoImportMapper.ProductRow> rows = chunk.getItems();
+        for (DemoImportMapper.ProductRow row : rows) {
+            if (row.stock() >= 0) imports.insertProduct(row);
+        }
+    }
+
+    void importOrderItemRows(Chunk<DemoImportMapper.ItemRow> chunk) {
+        for (DemoImportMapper.ItemRow row : chunk.getItems()) {
+            imports.insertOrderItem(row);
+        }
+    }
+
+    void importPaymentAuditRows(Chunk<DemoImportMapper.AuditRow> chunk) {
+        List<DemoImportMapper.AuditRow> rows = chunk.getItems();
+        for (DemoImportMapper.AuditRow row : rows) {
+            if (row.amount() > 0) imports.insertAudit(row);
         }
     }
 
