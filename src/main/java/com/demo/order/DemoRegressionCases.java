@@ -20,8 +20,7 @@ final class DemoRegressionCases {
     void importSyntheticOrders(Chunk<OrderRequest> chunk) {
         List<OrderRequest> rows = chunk.getItems();
         for (OrderRequest row : rows) {
-            Integer accepted = verifyAmount(row);
-            if (accepted != null) mapper.insertOrder(row);
+            mapper.insertOrder(row);
         }
     }
 
