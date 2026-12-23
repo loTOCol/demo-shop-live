@@ -1,16 +1,8 @@
-<!-- Synthetic source-analysis fixture. Not imported or mounted by the shop. -->
+<!-- Synthetic coverage fixture; never mounted. No known code defect here. -->
 <script setup>
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 const price = ref(1000)
 const doubled = computed(() => price.value * 2)
-function invalidTotalUpdate() {
-  doubled.value = 5000
-}
-const invalidState = reactive(30)
-const quantity = ref(1)
-watch(quantity.value, () => {})
+watch(price, () => {})
 </script>
-
-<template>
-  <p>Presentation-only fixture</p>
-</template>
+<template><p>{{ doubled }}</p></template>
